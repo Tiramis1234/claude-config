@@ -29,7 +29,7 @@ Hooks need only Node.js (no Python, no jq).
 From GitHub (any machine), in Claude Code:
 
 ```
-/plugin marketplace add <github-user>/claude-config
+/plugin marketplace add Tiramis1234/claude-config
 /plugin install workflow@claude-config
 ```
 
@@ -38,7 +38,7 @@ Or in `~/.claude/settings.json`:
 ```json
 {
   "extraKnownMarketplaces": {
-    "claude-config": { "source": { "source": "github", "repo": "<github-user>/claude-config" } }
+    "claude-config": { "source": { "source": "github", "repo": "Tiramis1234/claude-config" } }
   },
   "enabledPlugins": { "workflow@claude-config": true }
 }
