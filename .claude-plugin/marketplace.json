@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "claude-config",
+  "description": "Personal Claude Code workflow: rules, guard hooks, docs agent and project setup.",
+  "owner": {
+    "name": "marek"
+  },
+  "plugins": [
+    {
+      "name": "workflow",
+      "description": "Plan-first workflow rules, destructive-command and secret guards, conventional commits/branches, docs subagent and /setup-projekt.",
+      "source": "./plugins/workflow",
+      "category": "productivity"
+    }
+  ]
+}
