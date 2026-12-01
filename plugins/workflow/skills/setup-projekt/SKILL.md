@@ -58,7 +58,7 @@ For a project that serves on a port (vite, next, flask, django, http.server, ...
 }
 ```
 
-Use the real command and port from the manifests. A static site with no server gets `python -m http.server <port>`.
+Use the real command and port from the manifests. A static site with no server gets `python3 -m http.server <port>` on Linux/macOS, `python -m http.server <port>` on Windows.
 
 ## 5. .gitignore
 Make sure these are ignored (append only the missing ones, under a `# secrets` comment): `.env`, `.env.*`, `!.env.example`, `*.pem`, `*.key`, `.claude/settings.local.json`.

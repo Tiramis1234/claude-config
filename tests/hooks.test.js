@@ -215,6 +215,16 @@ test("session-start hook injects the rules", () => {
   assert.equal(out.hookSpecificOutput.hookEventName, "SessionStart");
   assert.match(out.hookSpecificOutput.additionalContext, /Definition of Done/);
   assert.match(out.hookSpecificOutput.additionalContext, /Conventional Commits/);
+  assert.match(out.hookSpecificOutput.additionalContext, /## Environment\n- Operating system: \S/);
+});
+
+test("describeOs names each operating system", () => {
+  const { describeOs } = require(path.join(HOOKS, "session-start.js"));
+  assert.match(describeOs("win32", "10.0.26300"), /^Windows\. .*PowerShell/);
+  assert.match(describeOs("linux", "6.8.0-45-generic"), /^Linux\. Shell: bash/);
+  assert.match(describeOs("linux", "5.15.153.1-microsoft-standard-WSL2"), /^Linux \(WSL\)\. .*\/mnt\/c/);
+  assert.match(describeOs("darwin", "24.1.0"), /^macOS\./);
+  assert.equal(describeOs("freebsd", "14.1"), "freebsd.");
 });
 
 test("format hook is a silent no-op without a configured formatter", () => {

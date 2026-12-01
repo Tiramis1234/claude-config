@@ -1,6 +1,6 @@
 {
   "name": "workflow",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Plan-first workflow rules, destructive-command and secret guards, conventional commits/branches, docs subagent and /setup-projekt.",
   "author": {
     "name": "marek"

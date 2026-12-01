@@ -16,7 +16,7 @@ Stay read-only: read code, search, run read-only commands. Do not implement anyt
 Go through each check. For every claim the plan makes about the existing code, **verify it in the code** (read the file, grep the symbol) instead of trusting it.
 
 1. **Contradictions** – between steps of the plan; between the plan and the user's request; between the plan and the code as it really is (a function that does not exist, a different signature, a config that is read elsewhere).
-2. **Hidden assumptions** – list everything the plan silently relies on (input format, environment, OS/paths – this user is on Windows, versions, permissions, existing data, the user's intent). For each: is it checked, cheap to check now, or does only the user know?
+2. **Hidden assumptions** – list everything the plan silently relies on (input format, environment, OS/paths – the OS named in the Environment section at session start; the user switches between Windows and Linux, so paths and shell commands must suit both when the project is shared, versions, permissions, existing data, the user's intent). For each: is it checked, cheap to check now, or does only the user know?
 3. **Missing cases** – empty / huge / malformed input, errors and failures of external calls, first run vs. existing state, concurrency, undo/rollback, what happens to existing users or data.
 4. **Scope** – files the plan touches beyond what the task targets; steps that are not needed for the request.
    **New dependencies** – every new library, framework, runtime or image in the plan must have a `workflow:dep-scout` verdict; if one is missing, run it now. A new dependency the task could do without is itself a finding.
