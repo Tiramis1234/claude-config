@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "claude-config",
-  "description": "Personal Claude Code workflow: rules, guard hooks, docs agent and project setup.",
+  "description": "Personal Claude Code workflow (rules, guard hooks, docs agent, project setup) plus a curated set of third-party plugins pinned to vetted commits.",
   "owner": {
     "name": "marek"
   },
@@ -11,6 +11,101 @@
       "description": "Plan-first workflow rules, destructive-command and secret guards, conventional commits/branches, docs subagent and /setup-projekt.",
       "source": "./plugins/workflow",
       "category": "productivity"
+    },
+    {
+      "name": "ponytail",
+      "description": "Steers Claude to the shortest solution that works: YAGNI, standard library first, no unrequested abstractions.",
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail",
+        "sha": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10"
+      },
+      "category": "productivity",
+      "homepage": "https://github.com/DietrichGebert/ponytail"
+    },
+    {
+      "name": "hallmark",
+      "description": "Design skill for building pages that do not look AI-generated.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/Nutlope/hallmark.git",
+        "path": "skills",
+        "sha": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92"
+      },
+      "strict": false,
+      "skills": ["./hallmark"],
+      "category": "design",
+      "homepage": "https://github.com/Nutlope/hallmark"
+    },
+    {
+      "name": "last30days",
+      "description": "Researches what Reddit, X, YouTube, Hacker News and other sources said about a topic in the last 30 days.",
+      "source": {
+        "source": "github",
+        "repo": "mvanhorn/last30days-skill",
+        "sha": "f9dadcaf1797cf5ed38f2c1eb50841f37c2d46c7"
+      },
+      "category": "productivity",
+      "homepage": "https://github.com/mvanhorn/last30days-skill"
+    },
+    {
+      "name": "humanizer",
+      "description": "Rewrites AI-sounding text so it reads like a person wrote it, without changing what it says.",
+      "source": {
+        "source": "github",
+        "repo": "blader/humanizer",
+        "sha": "a32f24407364c74c812b43c15926d638bee1e072"
+      },
+      "category": "productivity",
+      "homepage": "https://github.com/blader/humanizer"
+    },
+    {
+      "name": "impeccable",
+      "description": "Frontend design vocabulary: one skill with 24 commands (polish, audit, critique, ...) that catch AI-looking UI.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/pbakaus/impeccable.git",
+        "path": "plugin",
+        "sha": "6b1eed9ab0ee4ae3b7257ed11024c70f91d5c607"
+      },
+      "category": "design",
+      "homepage": "https://github.com/pbakaus/impeccable"
+    },
+    {
+      "name": "graphify",
+      "description": "Turns a project's code, docs and schemas into a knowledge graph Claude can query (MCP server; needs uv).",
+      "source": {
+        "source": "github",
+        "repo": "Graphify-Labs/graphify",
+        "sha": "9d5aaf128f36a4b58fdff617434b3fb114dbbd19"
+      },
+      "category": "development",
+      "homepage": "https://github.com/Graphify-Labs/graphify"
+    },
+    {
+      "name": "scrapling",
+      "description": "Skill for scraping and crawling websites with the Scrapling Python library (pip install scrapling).",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/D4Vinci/Scrapling.git",
+        "path": "agent-skill/Scrapling-Skill",
+        "sha": "6c61f60fc4bed0e3c673cc425bb5cd29671f39a1"
+      },
+      "strict": false,
+      "skills": ["./"],
+      "category": "development",
+      "homepage": "https://github.com/D4Vinci/Scrapling"
+    },
+    {
+      "name": "diagram-design",
+      "description": "Editorial diagrams in your own brand as self-contained HTML and SVG, 54 diagram types.",
+      "source": {
+        "source": "github",
+        "repo": "cathrynlavery/diagram-design",
+        "sha": "8a6398c954b61fd98e0a7cfbd4f384ec10e1b7d6"
+      },
+      "category": "design",
+      "homepage": "https://github.com/cathrynlavery/diagram-design"
     }
   ]
 }
